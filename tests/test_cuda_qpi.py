@@ -93,10 +93,10 @@ def _install_fake_cupy() -> None:
 
 _install_fake_cupy()
 
-from muscopy.cuda import dh as cupy_dh  # noqa: E402
-from muscopy.cuda import phase_noise as cupy_phase_noise  # noqa: E402
-from muscopy.cuda import qpi as cupy_qpi  # noqa: E402
-from muscopy.cuda import qpi_utils as cupy_qpi_utils  # noqa: E402
+from muscopy.cuda import dh as cupy_dh  # ruff: ignore[module-import-not-at-top-of-file]
+from muscopy.cuda import phase_noise as cupy_phase_noise  # ruff: ignore[module-import-not-at-top-of-file]
+from muscopy.cuda import qpi as cupy_qpi  # ruff: ignore[module-import-not-at-top-of-file]
+from muscopy.cuda import qpi_utils as cupy_qpi_utils  # ruff: ignore[module-import-not-at-top-of-file]
 
 
 def _cp_array(array: object) -> cp.ndarray:

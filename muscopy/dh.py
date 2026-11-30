@@ -109,7 +109,7 @@ class MuParameters:
 
     @property
     def img_center(self) -> tuple[int, int]:
-        r"""Get the center position of the image.
+        r"""Center position of the image.
 
         Returns
         -------
@@ -131,7 +131,7 @@ class MuParameters:
 
     @property
     def k_per_px(self) -> float:
-        r"""Get the wave vector per pixel in the Fourier space.
+        r"""Wave vector per pixel in the Fourier space.
 
         Returns
         -------
@@ -142,7 +142,7 @@ class MuParameters:
 
     @property
     def aperturesize_px(self) -> int:
-        """Get the size of the aperture in pixel unit.
+        """Size of the aperture in pixel unit.
 
         Returns
         -------
@@ -153,7 +153,7 @@ class MuParameters:
 
     @property
     def light_freq_px(self) -> float:
-        r"""Get the light frequency in pixel unit.
+        r"""Light frequency in pixel unit.
 
         Returns
         -------
@@ -164,7 +164,7 @@ class MuParameters:
 
     @property
     def imgpx_m_per_px(self) -> float:
-        """Get the size of the imaging pixel(QPI pixel) in meter unit.
+        """Size of the imaging pixel(QPI pixel) in meter unit.
 
         Returns
         -------
@@ -217,15 +217,15 @@ def print_all_parameters(param: MuParameters, *, show_properties: bool = False) 
     show_properties : `bool`, optional
         Show properties or not, by default `False`
     """
-    print("=== Dataclass Parameters ===")  # noqa: T201
+    print("=== Dataclass Parameters ===")  # ruff: ignore[print]
     for field_obj in dataclasses.fields(param):
         name = field_obj.name
         value = getattr(param, name)
-        print(f"{name}: {value}")  # noqa: T201
+        print(f"{name}: {value}")  # ruff: ignore[print]
 
     if show_properties:
         # print property and cached_property
-        print("\n=== Properties ===")  # noqa: T201
+        print("\n=== Properties ===")  # ruff: ignore[print]
         # detect properties and cached_properties
         prop_members = dict(
             inspect.getmembers(type(param), lambda m: isinstance(m, (property))),
@@ -235,7 +235,7 @@ def print_all_parameters(param: MuParameters, *, show_properties: bool = False) 
         for name in prop_members:
             # check if the name is not in dataclass fields
             if name not in dataclass_field_names:
-                print(f"{name}: {getattr(param, name)}")  # noqa: T201
+                print(f"{name}: {getattr(param, name)}")  # ruff: ignore[print]
 
 
 def make_disk(
@@ -351,17 +351,17 @@ def get_spectrum(
         abs_ft_array = jnp.abs(ft_array)
         max_coords = jnp.unravel_index(jnp.argmax(abs_ft_array), abs_ft_array.shape)
         illumination_shift = [int(max_coords[0]) - offaxis_center[0], int(max_coords[1]) - offaxis_center[1]]
-        print(f"Illumination shift (NUMPY coordinate): {illumination_shift}")  # noqa: T201
+        print(f"Illumination shift (NUMPY coordinate): {illumination_shift}")  # ruff: ignore[print]
 
         # Calculate theta from illumination_shift = [cos(theta), sin(theta)]
         theta_rad = jnp.arctan2(illumination_shift[1], illumination_shift[0])
         theta_deg = jnp.degrees(theta_rad)
-        print(f"Illumination angle theta: {theta_rad:.4f} rad ({theta_deg:.2f} deg)")  # noqa: T201
+        print(f"Illumination angle theta: {theta_rad:.4f} rad ({theta_deg:.2f} deg)")  # ruff: ignore[print]
 
         # Calculate illumination NA
         illumination_shift_magnitude = jnp.sqrt(illumination_shift[0] ** 2 + illumination_shift[1] ** 2)
         illumination_na = illumination_shift_magnitude / (params.aperturesize_px // 2) * params.na
-        print(f"Illumination NA: {illumination_na:.4f}")  # noqa: T201
+        print(f"Illumination NA: {illumination_na:.4f}")  # ruff: ignore[print]
 
     return crop_array(ft_array, offaxis_center, params.aperturesize_px)
 
@@ -406,7 +406,7 @@ def get_spectrums(
     cp_spectrums = []
     for i, offaxis_center in enumerate(offaxis_centers):
         if print_illumination_angle:
-            print(f"\n--- Spectrum {i} ---")  # noqa: T201
+            print(f"\n--- Spectrum {i} ---")  # ruff: ignore[print]
         cp_spectrum = get_spectrum(
             ft_array,
             params,

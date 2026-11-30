@@ -289,7 +289,7 @@ def synthesize_spectrum(
     float_dtype = config.precision.float_precision()
 
     if config.verbose:
-        print("Synthesize spectrum...")  # noqa: T201
+        print("Synthesize spectrum...")  # ruff: ignore[print]
 
     spectrums = list(scattering_spectrums)
     if not spectrums:
@@ -352,7 +352,7 @@ def _fill_hermite_components(spectrum3d: Array) -> Array:
     """
     conjugate_spectrum = jnp.conjugate(jnp.flip(spectrum3d, axis=(0, 1, 2)))
     overlap_region = (jnp.abs(spectrum3d) > 0) & (jnp.abs(conjugate_spectrum) > 0)
-    spectrum3d = spectrum3d + conjugate_spectrum  # noqa: PLR6104
+    spectrum3d = spectrum3d + conjugate_spectrum  # ruff: ignore[non-augmented-assignment]
     return jnp.where(overlap_region, spectrum3d / 2, spectrum3d)
 
 
@@ -578,11 +578,11 @@ def calculate_odt_difference(
         raise ValueError(msg)
 
     if config.verbose:
-        print("Reconstructing ODT from dataset 1...")  # noqa: T201
+        print("Reconstructing ODT from dataset 1...")  # ruff: ignore[print]
     refractive_index_1, _ = odt(cp_spectrums_1, ref_cp_spectrums_1, params, config)
 
     if config.verbose:
-        print("Reconstructing ODT from dataset 2...")  # noqa: T201
+        print("Reconstructing ODT from dataset 2...")  # ruff: ignore[print]
     refractive_index_2, _ = odt(cp_spectrums_2, ref_cp_spectrums_2, params, config)
 
     # Calculate the difference
@@ -755,7 +755,7 @@ def _log_field(cp_field: Array, ref_cp_field: Array, *, use_skimage_unwrap: bool
 
 
 @partial(jax.jit, static_argnames=("axial_size", "ewald_embedding_mode"))
-def _scatter_embed_spectrums(  # noqa: PLR0914
+def _scatter_embed_spectrums(  # ruff: ignore[too-many-locals]
     arrays: Array,
     illumination_vectors: Array,
     coefficients: Array,

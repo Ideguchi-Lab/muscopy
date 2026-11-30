@@ -182,8 +182,8 @@ def test_shift_dh_spectrum_preserves_center_for_zero_illumination() -> None:
     cp_spectrum = jnp.zeros((params.aperturesize_px, params.aperturesize_px), dtype=jnp.complex64)
     cp_spectrum = cp_spectrum.at[params.aperturesize_px // 2, params.aperturesize_px // 2].set(1)
 
-    shifted = odt_module._shift_dh_spectrum(params, cp_spectrum, (0, 0))  # noqa: SLF001
-    shifted_with_edge = odt_module._shift_dh_spectrum(params, cp_spectrum, (0, 0), edge_size=2)  # noqa: SLF001
+    shifted = odt_module._shift_dh_spectrum(params, cp_spectrum, (0, 0))  # ruff: ignore[private-member-access]
+    shifted_with_edge = odt_module._shift_dh_spectrum(params, cp_spectrum, (0, 0), edge_size=2)  # ruff: ignore[private-member-access]
 
     assert shifted.shape == (59, 59)
     assert tuple(index.item() for index in jnp.unravel_index(jnp.argmax(jnp.abs(shifted)), shifted.shape)) == (29, 29)
@@ -213,21 +213,21 @@ def test_calc_ewald_embedding_weight_supports_explicit_placement_modes() -> None
         params.light_freq_px**2 - illumination_vector[0] ** 2
     )
 
-    truncated = odt_module._calc_ewald_embedding_weight(  # noqa: SLF001
+    truncated = odt_module._calc_ewald_embedding_weight(  # ruff: ignore[private-member-access]
         shape_3d,
         params,
         illumination_vector,
         "Forward",
         EwaldEmbeddingMode.TRUNCATE,
     )
-    nearest = odt_module._calc_ewald_embedding_weight(  # noqa: SLF001
+    nearest = odt_module._calc_ewald_embedding_weight(  # ruff: ignore[private-member-access]
         shape_3d,
         params,
         illumination_vector,
         "Forward",
         EwaldEmbeddingMode.NEAREST,
     )
-    linear = odt_module._calc_ewald_embedding_weight(  # noqa: SLF001
+    linear = odt_module._calc_ewald_embedding_weight(  # ruff: ignore[private-member-access]
         shape_3d,
         params,
         illumination_vector,
@@ -296,7 +296,7 @@ def test_linear_ewald_embedding_is_finite_outside_propagating_circle() -> None:
         params.freq_axial_extent_px,
     )
 
-    weights = odt_module._calc_ewald_embedding_weight(  # noqa: SLF001
+    weights = odt_module._calc_ewald_embedding_weight(  # ruff: ignore[private-member-access]
         shape_3d,
         params,
         (3, 0),
@@ -338,7 +338,7 @@ def test_calc_1st_scattering_spectrum_respects_gradient_correction_config(
 
     monkeypatch.setattr(odt_module, "correct_gradient", fake_correct_gradient)
 
-    odt_module._calc_1st_scattering_spectrum(  # noqa: SLF001
+    odt_module._calc_1st_scattering_spectrum(  # ruff: ignore[private-member-access]
         cp_field,
         ref_cp_field,
         params,
@@ -348,7 +348,7 @@ def test_calc_1st_scattering_spectrum_respects_gradient_correction_config(
     )
     assert calls == []
 
-    odt_module._calc_1st_scattering_spectrum(cp_field, ref_cp_field, params, "Born", (0, 0))  # noqa: SLF001
+    odt_module._calc_1st_scattering_spectrum(cp_field, ref_cp_field, params, "Born", (0, 0))  # ruff: ignore[private-member-access]
     assert calls == [0]
 
 
@@ -416,7 +416,7 @@ def test_calc_1st_scattering_spectrum_respects_skimage_unwrap_config(
 
     monkeypatch.setattr(odt_module, "unwrap_phase", fake_unwrap_phase)
 
-    odt_module._calc_1st_scattering_spectrum(  # noqa: SLF001
+    odt_module._calc_1st_scattering_spectrum(  # ruff: ignore[private-member-access]
         cp_field,
         ref_cp_field,
         params,
@@ -425,7 +425,7 @@ def test_calc_1st_scattering_spectrum_respects_skimage_unwrap_config(
     )
     assert calls == [False]
 
-    odt_module._calc_1st_scattering_spectrum(  # noqa: SLF001
+    odt_module._calc_1st_scattering_spectrum(  # ruff: ignore[private-member-access]
         cp_field,
         ref_cp_field,
         params,
@@ -483,7 +483,7 @@ def test_log_field_preserves_low_amplitude_complex_phase() -> None:
     cp_field = jnp.full((3, 3), 1j * odt_module.EPSILON / 10, dtype=jnp.complex64)
     ref_cp_field = jnp.ones_like(cp_field)
 
-    log_field = odt_module._log_field(cp_field, ref_cp_field)  # noqa: SLF001
+    log_field = odt_module._log_field(cp_field, ref_cp_field)  # ruff: ignore[private-member-access]
 
     assert jnp.allclose(jnp.imag(log_field), jnp.pi / 2, atol=1e-5)
 
@@ -821,13 +821,13 @@ def test_synthesize_spectrum_scatter_matches_dense_weight_reference(
     expected_spectrum = jnp.zeros(shape_3d, dtype=jnp.complex64)
     expected_weight = jnp.zeros(shape_3d, dtype=jnp.float32)
     for scattering_spectrum in scattering_spectrums:
-        kz_disk = odt_module._calc_kz_disk(  # noqa: SLF001
+        kz_disk = odt_module._calc_kz_disk(  # ruff: ignore[private-member-access]
             params,
             spectrum_size,
             scattering_spectrum.illumination_vector,
             config.precision,
         )
-        embedding_weight = odt_module._calc_ewald_embedding_weight(  # noqa: SLF001
+        embedding_weight = odt_module._calc_ewald_embedding_weight(  # ruff: ignore[private-member-access]
             shape_3d,
             params,
             scattering_spectrum.illumination_vector,
@@ -869,13 +869,13 @@ def test_synthesize_spectrum_drops_negative_out_of_range_axial_planes(
 
     synthesized = synthesize_spectrum([scattering_spectrum], params, config, mode="Backward")
 
-    kz_disk = odt_module._calc_kz_disk(  # noqa: SLF001
+    kz_disk = odt_module._calc_kz_disk(  # ruff: ignore[private-member-access]
         params,
         spectrum_size,
         scattering_spectrum.illumination_vector,
         config.precision,
     )
-    embedding_weight = odt_module._calc_ewald_embedding_weight(  # noqa: SLF001
+    embedding_weight = odt_module._calc_ewald_embedding_weight(  # ruff: ignore[private-member-access]
         shape_3d,
         params,
         scattering_spectrum.illumination_vector,

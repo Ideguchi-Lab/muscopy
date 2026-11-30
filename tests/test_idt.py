@@ -20,14 +20,14 @@ from muscopy.idt import (
     transfer_func_re,
 )
 
-_idt_coherent_pupil_radius_px = idt_module._idt_coherent_pupil_radius_px  # noqa: SLF001 - Tests exercise private helpers.
-_idt_intensity_support_radius_px = idt_module._idt_intensity_support_radius_px  # noqa: SLF001 - Tests exercise private helpers.
-_make_frequency_grid_xy = idt_module._make_frequency_grid_xy  # noqa: SLF001 - Tests exercise private helpers.
-_make_green_func = idt_module._make_green_func  # noqa: SLF001 - Tests exercise private helpers.
-_make_pupil_func = idt_module._make_pupil_func  # noqa: SLF001 - Tests exercise private helpers.
-_make_z_position = idt_module._make_z_position  # noqa: SLF001 - Tests exercise private helpers.
-_relative_imag_residual = idt_module._relative_imag_residual  # noqa: SLF001 - Tests exercise private helpers.
-_validate_idt_params = idt_module._validate_idt_params  # noqa: SLF001 - Tests exercise private helpers.
+_idt_coherent_pupil_radius_px = idt_module._idt_coherent_pupil_radius_px  # ruff: ignore[private-member-access] - Tests exercise private helpers.
+_idt_intensity_support_radius_px = idt_module._idt_intensity_support_radius_px  # ruff: ignore[private-member-access] - Tests exercise private helpers.
+_make_frequency_grid_xy = idt_module._make_frequency_grid_xy  # ruff: ignore[private-member-access] - Tests exercise private helpers.
+_make_green_func = idt_module._make_green_func  # ruff: ignore[private-member-access] - Tests exercise private helpers.
+_make_pupil_func = idt_module._make_pupil_func  # ruff: ignore[private-member-access] - Tests exercise private helpers.
+_make_z_position = idt_module._make_z_position  # ruff: ignore[private-member-access] - Tests exercise private helpers.
+_relative_imag_residual = idt_module._relative_imag_residual  # ruff: ignore[private-member-access] - Tests exercise private helpers.
+_validate_idt_params = idt_module._validate_idt_params  # ruff: ignore[private-member-access] - Tests exercise private helpers.
 
 
 def _small_idt_params() -> IDTParameters:

@@ -12,7 +12,7 @@ import numpy as np
 from muscopy.idt import IDTParameters, transfer_func_im, transfer_func_re
 
 
-def visualize_transfer_functions(  # noqa: PLR0914
+def visualize_transfer_functions(  # ruff: ignore[too-many-locals]
     idt_params: IDTParameters,
     u_illumination_list: list[tuple[float, float]],
     z_slice: float = 0.0,

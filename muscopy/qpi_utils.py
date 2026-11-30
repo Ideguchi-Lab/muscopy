@@ -74,7 +74,7 @@ def unwrap_phase(
             mean_roi = jnp.sum(jnp.where(roi, phase_image, 0.0)) / jnp.sum(roi)
             phi = jnp.where(roi, phi + mean_roi, phi)
         else:
-            phi = phi + phase_image.mean()  # noqa: PLR6104
+            phi = phi + phase_image.mean()  # ruff: ignore[non-augmented-assignment]
 
     return phi
 

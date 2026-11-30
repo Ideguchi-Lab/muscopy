@@ -707,7 +707,7 @@ def _validate_led_illumination_intensities(led_illumination_intensities: Sequenc
             raise ValueError(msg)
 
 
-def compute_permittivity(  # noqa: PLR0914
+def compute_permittivity(  # ruff: ignore[too-many-locals]
     params: IDTParameters,
     g_tilde_list: Sequence[Array],
     u_illumination_list: Sequence[tuple[float, float]],
@@ -880,7 +880,7 @@ def convert_to_refractive_index(eps_re: Array, eps_im: Array, n_sol: float) -> t
 ##################################################
 
 
-def compute_idt(  # noqa: PLR0914
+def compute_idt(  # ruff: ignore[too-many-locals]
     params: IDTParameters,
     intensity_images: Sequence[Array],
     ref_intensity_images: Sequence[Array],

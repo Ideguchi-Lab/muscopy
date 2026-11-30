@@ -237,8 +237,8 @@ def test_phasor_phase_recovery() -> None:
         expected_angle = 2 * jnp.pi * peak_u
 
         # Normalize angles to [0, 2*pi) for comparison
-        phasor_angle = phasor_angle % (2 * jnp.pi)  # noqa: PLR6104
-        expected_angle = expected_angle % (2 * jnp.pi)  # noqa: PLR6104
+        phasor_angle = phasor_angle % (2 * jnp.pi)  # ruff: ignore[non-augmented-assignment]
+        expected_angle = expected_angle % (2 * jnp.pi)  # ruff: ignore[non-augmented-assignment]
 
         # Allow some tolerance due to Gaussian width
         angle_diff = jnp.abs(phasor_angle - expected_angle)

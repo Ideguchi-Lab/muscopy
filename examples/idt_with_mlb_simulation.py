@@ -49,7 +49,7 @@ def _robust_image_limits(array: np.ndarray) -> tuple[float, float]:
     return float(vmin), float(vmax)
 
 
-def _visualize_results(  # noqa: PLR0914, PLR0915
+def _visualize_results(  # ruff: ignore[too-many-locals, too-many-statements]
     n_reconstructed: Array,
     target_intensity_images: Sequence[Array],
     delta_n: float,
@@ -131,7 +131,7 @@ def _visualize_results(  # noqa: PLR0914, PLR0915
     print(f"Peak |Δn| / expected Δn: {np.max(np.abs(n_reconstructed_np)) / delta_n:.2f}")
 
 
-def _print_idt_input_diagnostics(  # noqa: PLR0914
+def _print_idt_input_diagnostics(  # ruff: ignore[too-many-locals]
     idt_params: IDTParameters,
     target_intensity_images: Sequence[Array],
     ref_intensity_images: Sequence[Array],

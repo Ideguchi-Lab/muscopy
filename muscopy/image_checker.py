@@ -36,12 +36,12 @@ def check_overlap(path: str) -> None:
             image2 = jnp.load(str(filelist[j]))
             dif = image1 - image2
             if jnp.sum(dif) == 0:
-                print(filelist[i], filelist[j])  # noqa: T201
-                print("max" + str(filelist[i]) + ": " + str(jnp.max(image1)))  # noqa: T201
-                print("max" + str(filelist[j]) + ": " + str(jnp.max(image2)))  # noqa: T201
-                print("min" + str(filelist[i]) + ": " + str(jnp.min(image1)))  # noqa: T201
-                print("min" + str(filelist[j]) + ": " + str(jnp.min(image2)))  # noqa: T201
-    print("end")  # noqa: T201
+                print(filelist[i], filelist[j])  # ruff: ignore[print]
+                print("max" + str(filelist[i]) + ": " + str(jnp.max(image1)))  # ruff: ignore[print]
+                print("max" + str(filelist[j]) + ": " + str(jnp.max(image2)))  # ruff: ignore[print]
+                print("min" + str(filelist[i]) + ": " + str(jnp.min(image1)))  # ruff: ignore[print]
+                print("min" + str(filelist[j]) + ": " + str(jnp.min(image2)))  # ruff: ignore[print]
+    print("end")  # ruff: ignore[print]
 
 
 if __name__ == "__main__":

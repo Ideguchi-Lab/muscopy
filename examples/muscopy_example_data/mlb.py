@@ -70,7 +70,7 @@ def simulate_mlb_measurements(
         all in acquisition order.
     """
     # Import the simulator only when generating MLB measurements.
-    from muscopy_mlbsim import (  # noqa: PLC0415  # pyright: ignore[reportMissingImports]
+    from muscopy_mlbsim import (  # ruff: ignore[import-outside-top-level]  # pyright: ignore[reportMissingImports]
         HologramGenerator,
         MLBForward,
         MLBParameters,

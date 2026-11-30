@@ -54,9 +54,9 @@ def test_review_items_for_pr_diff(
     updates: dict[str, str], expected: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    parity._git("init", "--quiet")  # noqa: SLF001
-    parity._git("config", "user.name", "CuPy parity test")  # noqa: SLF001
-    parity._git("config", "user.email", "test@example.invalid")  # noqa: SLF001
+    parity._git("init", "--quiet")  # ruff: ignore[private-member-access]
+    parity._git("config", "user.name", "CuPy parity test")  # ruff: ignore[private-member-access]
+    parity._git("config", "user.email", "test@example.invalid")  # ruff: ignore[private-member-access]
 
     files = {
         "muscopy/dh.py": "def crop_array(): return 1\n",
@@ -68,15 +68,15 @@ def test_review_items_for_pr_diff(
         path = tmp_path / filename
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(source, encoding="utf-8")
-    parity._git("add", ".")  # noqa: SLF001
-    parity._git("commit", "--quiet", "-m", "Base")  # noqa: SLF001
+    parity._git("add", ".")  # ruff: ignore[private-member-access]
+    parity._git("commit", "--quiet", "-m", "Base")  # ruff: ignore[private-member-access]
 
     for filename, source in updates.items():
         (tmp_path / filename).write_text(source, encoding="utf-8")
-    parity._git("add", ".")  # noqa: SLF001
-    parity._git("commit", "--quiet", "-m", "PR change")  # noqa: SLF001
+    parity._git("add", ".")  # ruff: ignore[private-member-access]
+    parity._git("commit", "--quiet", "-m", "PR change")  # ruff: ignore[private-member-access]
 
-    assert parity._review_items("HEAD^", "HEAD") == expected  # noqa: SLF001
+    assert parity._review_items("HEAD^", "HEAD") == expected  # ruff: ignore[private-member-access]
 
 
 def test_existing_reminder_is_cleared_without_posting_another_comment(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -84,7 +84,7 @@ def test_existing_reminder_is_cleared_without_posting_another_comment(monkeypatc
     api = Mock(return_value=json.dumps([[{"id": 30, "body": body, "user": {"login": "github-actions[bot]"}}]]))
     monkeypatch.setattr(parity, "_github_api", api)
 
-    parity._update_comment("owner/repo", 12, [])  # noqa: SLF001
+    parity._update_comment("owner/repo", 12, [])  # ruff: ignore[private-member-access]
 
     assert api.call_count == 2
     assert api.call_args.args[1:4] == ("issues/comments/30", "--method", "PATCH")

@@ -141,7 +141,7 @@ def _visualize_results(
     print(f"Recovery ratio: {n_reconstructed_np.max() / delta_n:.2f}")
 
 
-def visualize_synthetic_spectra_profiles(synthetic_spectra: Array) -> None:  # noqa: PLR0914, PLR0915
+def visualize_synthetic_spectra_profiles(synthetic_spectra: Array) -> None:  # ruff: ignore[too-many-locals, too-many-statements]
     """Visualize XY and XZ profiles of synthetic_spectra with log scale.
 
     Parameters

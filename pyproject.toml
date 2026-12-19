@@ -40,7 +40,7 @@ muscopy-generate-hologram = "muscopy_example_data.holograms:main"
 
 [project.optional-dependencies]
 dev = [
-    "mypy==2.1.0",
+    "mypy==2.4.1",
     "pre-commit==4.7.0",
     "pyright==1.1.414",
     "pytest==9.2.0",

@@ -1957,11 +1957,11 @@ wheels = [
 
 [[package]]
 name = "types-tqdm"
-version = "4.70.0.20261201"
+version = "4.70.0.20261215"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2b/01/1b942d4f8e95c831ca1dea0e85399fa91724ba77a0466a860e6c061b65c4/types_tqdm-4.70.0.20261201.tar.gz", hash = "sha256:bba4b918f969aa67943876a9c9af9c0fb24c4b61ddf1da515f82d84bcdf6fe74", size = 19814, upload-time = "2026-12-01T18:12:28.008Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4c/2f/6eab26d4ef144e9488ab61ccfcb43aa24f785506fc867c3efcf8401d8de5/types_tqdm-4.70.0.20261215.tar.gz", hash = "sha256:353da11fc505a6159346996ded812f556e99ebced93e2900cbdee3159c236bc5", size = 19992, upload-time = "2026-12-15T20:56:56.677Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/5e/c72c21a60a0fdbc8bdb1ef908d283b95bff3895878771140f57a6e5fe93a/types_tqdm-4.70.0.20261201-py3-none-any.whl", hash = "sha256:1dc7b174a6cf3ef672ce836c53adf5cf03e3de722c95ee7399d37f718ae9fe2f", size = 25504, upload-time = "2026-12-01T18:12:27.013Z" },
+    { url = "https://files.pythonhosted.org/packages/db/9d/31fa87e5a871fe87c1a3f5213ee2128659eeeeee3e19b944ef3585bde1b7/types_tqdm-4.70.0.20261215-py3-none-any.whl", hash = "sha256:d352fb54fb6e15c3e3dce8fe3a889f2d035c79189a35637c9a584f1de270ccc5", size = 25534, upload-time = "2026-12-15T20:56:55.666Z" },
 ]
 
 [[package]]
